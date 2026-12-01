@@ -1,0 +1,119 @@
+﻿/* Đổi màu chủ đạo tại đây. */
+:root {
+  --ink: #152f47;
+  --blue: #194fb0;
+  --paper: #faf9f5;
+  --line: #bcc6c8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 "Segoe UI", Arial, sans-serif;
+}
+.container { width: min(1120px, 90%); margin-inline: auto; }
+a { color: var(--blue); text-underline-offset: 4px; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 3px solid #b65e0c; outline-offset: 4px; }
+img { display: block; width: 100%; height: auto; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.15; }
+.topbar, .brand, nav, .footer, figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.topbar { min-height: 80px; border-bottom: 1px solid var(--line); }
+.brand, nav a { color: var(--ink); text-decoration: none; }
+.brand { gap: 10px; font-size: 1.2rem; font-weight: 750; }
+.mark { background: var(--blue); color: white; padding: 0 7px; border-radius: 5px; }
+nav { gap: 30px; font-weight: 600; }
+.hero {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 82px);
+  padding-block: clamp(42px, 5vw, 80px);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-weight: 750;
+  font-size: 0.875rem;
+}
+.dash { width: 32px; border-top: 3px solid var(--blue); }
+h1 { font-size: clamp(3.3rem, 6.2vw, 6rem); letter-spacing: -0.055em; margin-block: 20px; }
+h1 em { font-family: Georgia, serif; color: var(--blue); font-weight: 500; }
+.intro { max-width: 39ch; font-size: 1.15rem; }
+.button {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 12px 22px;
+  border-radius: 5px;
+  color: white;
+  background: var(--blue);
+  font-weight: 650;
+  text-decoration: none;
+}
+.button:hover { background: #123c86; }
+.hero-picture img { aspect-ratio: 1.36; object-fit: cover; border-radius: 6px; }
+figcaption { margin-top: 8px; font-size: 0.875rem; color: #495b66; }
+figcaption span { text-align: right; }
+.catalog { border-top: 1px solid var(--line); padding-block: 40px 54px; }
+h2 { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -0.045em; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 27px; }
+article { display: flex; flex-direction: column; align-items: start; }
+article img { aspect-ratio: 1.9; object-fit: cover; border-radius: 4px; }
+h3 { font-size: 1.35rem; margin-block: 16px 8px; }
+article p { margin-bottom: 12px; }
+article a { margin-top: auto; font-weight: 650; }
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 20px;
+  background: #e7eff7;
+  border-left: 5px solid var(--blue);
+  padding: clamp(22px, 4vw, 46px);
+}
+.about p { margin-bottom: 12px; }
+.footer { padding-block: 26px; color: #495b66; font-size: 0.9rem; }
+/* Trên điện thoại, các sản phẩm xếp thành một cột. */
+@media (max-width: 700px) {
+  .topbar { min-height: 64px; flex-wrap: wrap; gap: 8px; padding-block: 10px; }
+  nav { gap: 14px; font-size: 0.94rem; }
+  .hero, .about, .cards { grid-template-columns: 1fr; }
+  .hero { gap: 26px; }
+  .hero-picture img { aspect-ratio: 1.65; }
+  .cards { gap: 32px; }
+  .footer { align-items: start; flex-wrap: wrap; }
+}
+/* Khung cho từng sản phẩm */
+.cards article {
+  background: white;
+  border: 1px solid #d5e1eb;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+/* Làm nổi bật sản phẩm đang được xem */
+.cards article:hover,
+.cards article:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 6px 18px rgba(21, 47, 71, 0.12);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-logo {
+  height: 48px;
+  width: auto;
+}
